@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `references/security.md`: an "Authorization: capabilities only, never request data" section (no access decisions from the Referer, `wp_get_raw_referer()`, headers, query arguments, `is_admin()` or `wp_doing_ajax()`), plus "AJAX handlers" and "REST routes" sections.
 - `references/security.md`: an output escaping contexts table, including `esc_textarea()` and `wp_json_encode()` with the script APIs, and guidance to run third-party HTML through `wp_kses_post()` before saving.
 - `SKILL.md` security baseline: the authorization rule and the attacker-controlled entry points, matching `references/security.md`.
+- `SKILL.md`: "Related skills", with pointers to the WordPress skills to load with this one, when they are installed.
 
 ### Changed
 
