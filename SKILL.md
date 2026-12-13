@@ -116,6 +116,17 @@ Test design and coverage are handled by the wp-plugin-testing skill: real WordPr
 integration tests over mocks. Pair the two when adding a feature so it ships with
 corresponding tests.
 
+## Related skills
+
+Load these when they are installed:
+
+- `wordpress-native-apis`: check before writing a custom admin list, settings screen, cache, query, scheduler or file handler.
+- `wordpress-7-blocks-patterns-best-practices`: check before adding a block to a plugin. A core block or a block variation comes first.
+- `wp-block-development`: building a custom block that is still needed after that check.
+- `wp-rest-api`: registering and securing REST routes.
+- `wp-plugin-testing`: writing the tests.
+- `wp-phpstan`: static analysis setup.
+
 ## Verification
 
 - Plugin activates with no fatals/notices.

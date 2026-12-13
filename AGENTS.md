@@ -14,7 +14,7 @@ A single agent skill (`SKILL.md`), six topic reference files under `references/`
 
 3. **The review-priority order is fixed: security, coding standards, performance, testability, error handling, i18n.** This order is deliberate (security first, always). Don't reorder it without a documented reason in the commit message.
 
-4. **This skill references two skills not included in this repo** (`wp-project-triage` for the initial triage step, `wp-plugin-testing` for test-writing guidance). Don't silently remove those references or pretend the functionality is self-contained -- if you fork or extend this skill to be fully standalone, say so explicitly in the README, don't just delete the pointers.
+4. **This skill references two skills not included in this repo** (`wp-project-triage` for the initial triage step, `wp-plugin-testing` for test-writing guidance). Don't silently remove those references or pretend the functionality is self-contained -- if you fork or extend this skill to be fully standalone, say so explicitly in the README, don't just delete the pointers. The optional skills under "Related skills" are also not included.
 
 ## Conventions
 
