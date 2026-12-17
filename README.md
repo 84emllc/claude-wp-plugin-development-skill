@@ -19,6 +19,7 @@ Built by [84EM](https://84em.com) for use with Claude Code and other agent harne
 | `references/security.md` | The security baseline in depth | MIT |
 | `references/data-and-cron.md` | Data storage and cron-task guidance | MIT |
 | `references/debugging.md` | Common failure modes and how to diagnose them | MIT |
+| `references/wordpress-7-2.md` | WordPress 7.2 changes for plugin code: Entity Fields/Actions, Abilities exposure, the REST media upload path, deprecations | MIT |
 | `scripts/detect_plugins.mjs` | Deterministic scan that detects plugin headers in a repo | MIT |
 
 ## Install

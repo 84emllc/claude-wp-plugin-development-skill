@@ -13,10 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `references/security.md`: an output escaping contexts table, including `esc_textarea()` and `wp_json_encode()` with the script APIs, and guidance to run third-party HTML through `wp_kses_post()` before saving.
 - `SKILL.md` security baseline: the authorization rule and the attacker-controlled entry points, matching `references/security.md`.
 - `SKILL.md`: "Related skills", with pointers to the WordPress skills to load with this one, when they are installed.
+- `references/wordpress-7-2.md`: WordPress 7.2 changes for plugin code, gated by version: the Entity Fields and Entity Actions APIs, the DataForm-based editor inspector, `show_in_abilities` and `required_capabilities`, the REST media upload path, unslashed application password hook data, 7.2 deprecations with replacements, the `$submenu['themes.php']` key shift, the moved "Howdy", jQuery Migrate 3.6.0, and the package rebuild note.
+- `SKILL.md` security baseline and `references/security.md`: don't unslash application password hook data on 7.2+, and don't detect media uploads from `upload-attachment`, `DOING_AJAX` or `post_id`.
 
 ### Changed
 
 - Compatibility target raised to WordPress 7.0+ and PHP 7.4.0+, matching the upstream WordPress agent skill.
+- Compatibility note now states that WordPress 7.2 changes are covered, gated by version.
 
 ### Fixed
 

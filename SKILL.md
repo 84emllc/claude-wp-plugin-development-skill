@@ -1,7 +1,7 @@
 ---
 name: wp-plugin-development
 description: "Use when developing, reviewing, or refactoring WordPress plugins: architecture and hooks, activation/deactivation/uninstall, admin UI and Settings API, data storage and custom tables, cron/tasks, REST/AJAX endpoints, security (nonces/capabilities/sanitization/escaping), performance, testability, i18n, release packaging, reviewing plugin code against WordPress coding standards, and the EightyFourEM\\ conventions used across 84EM projects."
-compatibility: "Targets WordPress 7.0+ (PHP 7.4.0+). Filesystem-based agent with bash + node. Some workflows require WP-CLI."
+compatibility: "Targets WordPress 7.0+ (PHP 7.4.0+), including 7.2 changes gated by version. Filesystem-based agent with bash + node. Some workflows require WP-CLI."
 ---
 
 # WP Plugin Development
@@ -21,7 +21,7 @@ Use this skill for plugin work such as:
 
 - Repo root + target plugin(s) (path to plugin main file if known).
 - Where this plugin runs: single site vs multisite; WP.com conventions if applicable.
-- Target WordPress + PHP versions (affects available APIs and placeholder support in `$wpdb->prepare()`).
+- Target WordPress + PHP versions (affects available APIs and placeholder support in `$wpdb->prepare()`). If the plugin runs on WordPress 7.2, read `references/wordpress-7-2.md` (new editor and media APIs, deprecations, changed hook data).
 
 ## Procedure
 
@@ -81,6 +81,8 @@ Before shipping:
 - Decide access only with `current_user_can()`. Never with the Referer, `wp_get_raw_referer()`, other headers, query arguments, `is_admin()` or `wp_doing_ajax()`; the client controls or can trigger all of them.
 - Treat `wp_ajax_nopriv_*`, `?wc-ajax=` and REST routes as attacker-controlled; every REST route needs a capability-based `permission_callback`.
 - Avoid directly trusting `$_POST` / `$_GET`; use `wp_unslash()` and specific keys.
+- Don't `wp_unslash()` data core already unslashed: on 7.2+ the application password hooks pass unslashed values.
+- Don't detect media uploads from `$_POST['action']`, `DOING_AJAX` or `post_id`; on 7.2+ uploads can arrive through the REST API (see `references/wordpress-7-2.md`).
 - Use `$wpdb->prepare()` for SQL; avoid building SQL with string concatenation.
 
 See:
