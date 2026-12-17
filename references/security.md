@@ -43,6 +43,8 @@ Practical rules:
 
 - never process the entire `$_POST` / `$_GET` array; read explicit keys
 - use `wp_unslash()` before sanitizing when needed
+- don't unslash data core already unslashed: since 7.2, `wp_create_application_password` and `wp_update_application_password` pass unslashed values, and a second `wp_unslash()` strips real backslashes
+- don't identify a media upload from `$_POST['action'] === 'upload-attachment'`, `DOING_AJAX` or `$_POST['post_id']`; since 7.2, uploads can come through `POST /wp/v2/media` with the parent as `post`. Check capabilities as usual and hook `wp_handle_upload_prefilter` and `wp_handle_sideload_prefilter` (details in `wordpress-7-2.md`)
 - use prepared statements for SQL; avoid interpolating user input into queries
 
 ## Output escaping contexts

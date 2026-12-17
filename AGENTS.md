@@ -4,7 +4,7 @@ Instructions for agents and human contributors working in this repository.
 
 ## What this repo is
 
-A single agent skill (`SKILL.md`), six topic reference files under `references/`, and one detection script (`scripts/detect_plugins.mjs`) for WordPress plugin development.
+A single agent skill (`SKILL.md`), seven topic reference files under `references/`, and one detection script (`scripts/detect_plugins.mjs`) for WordPress plugin development.
 
 ## Hard rules
 
